@@ -38,9 +38,9 @@ export const chapterScenes = {
     @keyframes snow { from { opacity: 0; transform: translate(22px, -36px) } 20%, 68% { opacity: .72 } to { opacity: 0; transform: translate(-71px, 91px) } }
     .snow { animation: snow 8s linear var(--delay) infinite }
   `, `<defs><radialGradient id="beacon"><stop stop-color="#ffe6a5" stop-opacity=".9"/><stop offset=".23" stop-color="#ffac58" stop-opacity=".48"/><stop offset="1" stop-color="#ff773f" stop-opacity="0"/></radialGradient></defs>
-  <ellipse class="beacon" cx="136" cy="67" rx="16" ry="14" fill="url(#beacon)" opacity=".42" style="--signal:-.5s"/>
-  <ellipse class="beacon" cx="211" cy="67" rx="15" ry="13" fill="url(#beacon)" opacity=".42" style="--signal:-1.8s"/>
-  <ellipse class="beacon" cx="174" cy="138" rx="19" ry="19" fill="url(#beacon)" opacity=".35" style="--signal:-2.6s"/>
+  <ellipse class="beacon" cx="174" cy="102" rx="16" ry="14" fill="url(#beacon)" opacity=".42" style="--signal:-.5s"/>
+  <ellipse class="beacon" cx="264" cy="94" rx="15" ry="13" fill="url(#beacon)" opacity=".42" style="--signal:-1.8s"/>
+  <ellipse class="beacon" cx="216" cy="143" rx="19" ry="19" fill="url(#beacon)" opacity=".35" style="--signal:-2.6s"/>
   ${[[53, 8], [121, 35], [285, 52], [200, 30], [228, 105], [328, 10], [84, 101], [293, 128], [238, 3], [156, 15]].map(([x, y], i) =>
     `<path class="snow" d="M${x} ${y}l-2.9 2.3" stroke="#d8eafa" stroke-width="1.35" stroke-linecap="round" opacity="0" style="--delay:-${i * 0.81}s"/>`).join("")}`),
 
@@ -67,7 +67,7 @@ export const chapterScenes = {
     @keyframes ink { 0%, 17% { stroke-dashoffset: 1; opacity: 0 } 31% { opacity: .75 } 53%, 80% { stroke-dashoffset: 0; opacity: .75 } 100% { stroke-dashoffset: 0; opacity: 0 } }
     .ink { animation: ink 7.4s ease-in-out var(--write) infinite }
   `, `<defs><radialGradient id="candle"><stop stop-color="#fff3bb" stop-opacity=".92"/><stop offset=".45" stop-color="#ffc369" stop-opacity=".42"/><stop offset="1" stop-color="#ff9d3d" stop-opacity="0"/></radialGradient></defs>
-  <ellipse class="candle" cx="56" cy="22" rx="29" ry="26" fill="url(#candle)" opacity=".46"/>
+  <ellipse class="candle" cx="63" cy="26" rx="25" ry="24" fill="url(#candle)" opacity=".46"/>
   <g fill="none" stroke="#713b27" stroke-linecap="round" stroke-width="1.2">
     <path class="ink" pathLength="1" stroke-dasharray="1" d="M89 130q17-2 19-3t3 1 5-1l29-4m3-1 13-2" opacity="0" style="--write:-.6s"/>
     <path class="ink" pathLength="1" stroke-dasharray="1" d="M92 138q11-3 25-3l22-4m4 0 11-2" opacity="0" style="--write:-.2s"/>
@@ -83,10 +83,10 @@ export const chapterScenes = {
     .lock { transform-origin: 224px 75px; animation: lock-on 5.9s ease-in-out infinite }
     @keyframes ember { 0% { opacity: 0; transform: translate(-8px, 17px) } 27% { opacity: .85 } 90%, 100% { opacity: 0; transform: translate(35px, -34px) } }
     .ember { animation: ember 4.3s ease-out var(--delay) infinite }
-  `, `<g class="lock" opacity=".32" fill="none" stroke="#f4bc82" stroke-width="1.4">
+  `, `<g transform="translate(38 25)"><g class="lock" opacity=".32" fill="none" stroke="#f4bc82" stroke-width="1.4">
     <path d="M200 51h-11v12m60-12h11v12m0 24v12h-11m-49 0h-11V87"/>
     <circle cx="224" cy="75" r="17" stroke-dasharray="2 5" stroke-opacity=".63"/>
-  </g>
+  </g></g>
   ${[[260, 111], [278, 83], [304, 123], [284, 144], [329, 65], [241, 133], [313, 94]].map(([x, y], i) =>
     `<circle class="ember" cx="${x}" cy="${y}" r="${i % 2 ? 1.3 : 1.8}" fill="#ffc37f" opacity="0" style="--delay:-${i * 0.59}s"/>`).join("")}`),
 };
@@ -95,31 +95,9 @@ export function chapterEffects(scene) {
   return `<svg x="24" y="89" width="344" height="188" viewBox="0 0 344 188" overflow="hidden" aria-hidden="true">${scene.marks}</svg>`;
 }
 
-export const chainMotion = `
-  @keyframes forge-light {
-    0% { transform: translateX(-120px); opacity: 0 }
-    12%, 45% { opacity: .8 }
-    68%, 100% { transform: translateX(770px); opacity: 0 }
-  }
-  .forge-light { animation: forge-light 9s ease-in-out infinite }
-`;
-
-export const chainEffects = `<defs><linearGradient id="forge-light"><stop stop-color="#ffda91" stop-opacity="0"/><stop offset=".48" stop-color="#ffd487" stop-opacity=".17"/><stop offset=".66" stop-color="#ffe5ac" stop-opacity=".48"/><stop offset="1" stop-color="#ffda91" stop-opacity="0"/></linearGradient></defs>
-<svg x="30" y="136" width="740" height="164" viewBox="0 0 740 164" overflow="hidden" aria-hidden="true">
-  <path class="forge-light" d="M-52 0H18l63 164H11Z" fill="url(#forge-light)" opacity="0"/>
-</svg>`;
-
 export const ravenMotion = `
-  @keyframes fly-out {
-    0%, 11% { transform: translate(-21px, 17px); opacity: 0 }
-    24%, 59% { opacity: .8 }
-    75%, 100% { transform: translate(89px, -63px); opacity: 0 }
-  }
-  .distant-bird { animation: fly-out 12s ease-in-out var(--takeoff) infinite }
+  @keyframes flight { 0%, 100% { transform: translate(0, 0) } 49% { transform: translate(10px, -5px) } }
+  .raven-flight { animation: flight 5s ease-in-out infinite }
+  @keyframes wing { 0%, 100% { transform: rotate(0) } 26% { transform: rotate(-11deg) } 43% { transform: rotate(4deg) } }
+  .raven-wing { transform-origin: 620px 111px; animation: wing 5s ease-in-out infinite }
 `;
-
-export const ravenEffects = `<g aria-hidden="true" fill="none" stroke="#141d24" stroke-width="2.2" stroke-linecap="round">
-  <path class="distant-bird" d="M690 82q7-4 12 1 4-6 10-7" opacity="0" style="--takeoff:-2.2s"/>
-  <path class="distant-bird" d="M715 89q5-3 9 1 3-5 8-5" opacity="0" style="--takeoff:-.9s"/>
-  <path class="distant-bird" d="M683 96q4-2 7 1 2-4 6-4" opacity="0" style="--takeoff:-.3s"/>
-</g>`;

@@ -19,7 +19,7 @@
         "ERA5"
       ],
       "art": "wall.jpg",
-      "artAlt": "An ice wall towers over a torchlit gate and snow-covered pines",
+      "artAlt": "An inked wall of ice towers over two lit beacons in a snowstorm",
       "blurb": "Stress-tested a remote-sensing agent across six Indian regions. Task success ranged from 96.5–100%.",
       "highlight": "0 harmful actions in 600 attacked runs"
     },
@@ -36,7 +36,7 @@
         "Rasterio"
       ],
       "art": "raven.jpg",
-      "artAlt": "A moonlit raven overlooks a valley with winding rivers and patchwork fields",
+      "artAlt": "A raven on a red cliff overlooks a teal valley with a winding river",
       "blurb": "Ask questions about places using radar and optical satellite imagery in an agentic remote-sensing platform.",
       "highlight": "Visual question answering on SAR + optical imagery"
     },

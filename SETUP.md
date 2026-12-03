@@ -41,7 +41,7 @@ The `sih-project` card (II · The Raven's Eye) shows no metric on purpose, becau
 I derived the `sih-project` chapter's stack from the repo itself (`pyproject.toml` and README). The chapter lists **Python, PyTorch, LangGraph, Rasterio** and "SAR + optical". The repo doesn't use LangChain, GDAL or RAG, and it never mentions multispectral. Edit `profile.config.json` if you want different wording.
 
 ## Fonts and licences
-The chronicle uses **EB Garamond** for headings and **Source Sans 3 Regular** for body text. Both are under the SIL Open Font License 1.1, with their licence texts in `scripts/art/fonts/`.
+The comic uses **Bangers** for display lettering and **Source Sans 3 Regular** for body text. Both are under the SIL Open Font License 1.1, with their licence texts in `scripts/art/fonts/`.
 
 GitHub serves README SVGs as images, and images can't load web fonts. So no SVG contains text or a font: every string is drawn as glyph outlines (paths). The original strings stay in each `<img>` alt and each SVG's `<title>`/`<desc>`.
 
@@ -51,16 +51,16 @@ npm run glyphs     # uses opentype.js (dev-only) -> scripts/lib/glyphs.json
 ```
 A character missing from the atlas is drawn as `?`.
 
-## Chronicle illustrations
+## Comic artwork
 
-The seven source JPEGs are in `scripts/art/chronicle/` beside the ImageGen prompts. The build embeds them directly in the cover, chapter, chain, and closing SVGs. The daily stats workflow draws its own vector panels. To update a scene, replace its JPEG and run the build and render commands below.
+The five inked story plates are in `scripts/art/comic/` beside the ImageGen prompts. The build embeds them in the cover and four chapter SVGs. The chapter insets, colophon, Maester’s Chain, and daily stats are drawn as vectors. To update a scene, replace its JPEG and run the build and render commands below.
 
 The README loads each SVG as an image. The artwork and text render as a complete still composition with reduced motion enabled. With motion enabled, each SVG runs its own CSS effects.
 
 ## Rebuilding locally
 ```sh
 npm install        # dev tools only: resvg (PNG previews) and opentype.js (glyph atlas)
-npm run build      # regenerate assets/living-chronicle/ SVGs and README.md from profile.config.json
+npm run build      # regenerate assets/comic-issue/ SVGs and README.md from profile.config.json
 npm run render     # PNG previews in preview/ (desktop + 330px, light and dark README composites)
 npm run validate   # README, asset, text-size and scope checks
 ```

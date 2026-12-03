@@ -37,11 +37,10 @@ for (const t of imgs) {
 // All eleven chronicle panels are self-contained SVG images.
 const EXPECTED = ["hero.svg", "chapters-title.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg", "chapter-4.svg",
   "chain.svg", "watch.svg", "languages.svg", "activity.svg", "footer.svg"];
-const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg",
-  "chapter-4.svg", "chain.svg", "footer.svg"]);
+const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg", "chapter-4.svg"]);
 const ILLUSTRATED_CAP = 280 * 1024, CAP = 90 * 1024;
 const PHONE = 330; // GitHub's README width on a ~360px phone
-const assetPrefix = "assets/living-chronicle";
+const assetPrefix = "assets/comic-issue";
 const dir = path.join(root, assetPrefix);
 const present = (await readdir(dir)).filter((f) => f.endsWith(".svg"));
 for (const f of EXPECTED) if (!present.includes(f)) fail(`${assetPrefix}/${f} is missing`);

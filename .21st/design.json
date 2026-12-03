@@ -7,14 +7,14 @@
   },
   "sources": {
     "tokens": ["scripts/lib/book.mjs"],
-    "components": ["scripts/lib/chapters.mjs", "scripts/lib/live.mjs"],
+    "components": ["scripts/lib/chapters.mjs", "scripts/lib/comic-panels.mjs", "scripts/lib/live.mjs"],
     "assets": [
       "assets"
     ],
     "instructions": []
   },
   "design": {
-    "colorMode": "unknown",
+    "colorMode": "self-backgrounded comic panels",
     "colors": {},
     "typography": {},
     "spacing": {},
@@ -36,7 +36,7 @@
     "avoid": []
   },
   "decisions": [
-    "Present the profile as an illustrated chronicle. Animate details of the scenery and data so each project has its own visual beat, while keeping the artwork and typography stable."
+    "Set the profile as an inked comic issue with panel gutters, display lettering and workflow insets that connect each fantasy scene to the real project. Keep the falling leaves and scan as accents."
   ],
   "evidence": [],
   "generatedAt": "2026-12-03T08:12:59.241Z"

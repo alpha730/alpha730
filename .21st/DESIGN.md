@@ -8,13 +8,13 @@ Generated from project sources at 2026-12-03T08:12:59.241Z.
 - Name: alpha730-profile
 - Product type: GitHub profile README
 - Stack: Node.js, SVG, and CSS
-- Color mode: unknown
+- Color mode: Self-backgrounded comic panels
 - Density: unknown
 
 ## Sources
 
 - Tokens: `scripts/lib/book.mjs`
-- Components: `scripts/lib/chapters.mjs` and `scripts/lib/live.mjs`
+- Components: `scripts/lib/chapters.mjs`, `scripts/lib/comic-panels.mjs`, and `scripts/lib/live.mjs`
 - Assets: assets
 - Instructions: None detected
 
@@ -33,7 +33,7 @@ Generated from project sources at 2026-12-03T08:12:59.241Z.
 
 ### Avoid
 
-- Keep the illustrated chronicle layout. Give each scene and chart its own motion beat. Render the complete still composition when reduced motion is enabled.
+- Use inked comic panels and two-step workflow insets. Keep motion in the scenery and render a complete composition with reduced motion enabled.
 ## Decisions
 
 - None recorded

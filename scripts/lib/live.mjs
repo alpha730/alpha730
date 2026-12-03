@@ -1,4 +1,4 @@
-import { C, folio, lozenge, rect, rule, sheet } from "./book.mjs";
+import { C, folio, lozenge, panel, rect, rule, sheet } from "./book.mjs";
 
 const torchMotion = `
   @keyframes torch {
@@ -33,9 +33,12 @@ export function watchSvg(data) {
         : `<circle cx="${x}" cy="198" r="2" fill="#9f8867"/>`;
     }).join("");
     return sheet(w, h) +
-      label("CONTRIBUTION LEDGER", 42, 58, 25) +
-      heading("The Long Watch", 40, 114, 52) +
-      heading(data ? String(data.total) : "—", 758, 112, 63, { anchor: "end", fill: C.wine }) +
+      panel(14, 14, 772, 107, C.night) +
+      rect(16, 16, 768, 103, "url(#dots)") +
+      label("CONTRIBUTION LEDGER", 38, 48, 25, { fill: C.gilt }) +
+      heading("The Long Watch", 37, 104, 54, { fill: C.ivory }) +
+      panel(651, 37, 111, 69, C.gilt) +
+      heading(data ? String(data.total) : "—", 706, 92, 52, { anchor: "middle" }) +
       body("Public contributions · last 12 months", 42, 149, 25, { fill: C.muted }) +
       wall + lamps +
       body(note, 42, 252, 25, { fill: C.muted });
@@ -50,8 +53,8 @@ export function langSvg(data) {
     : "No language data has been collected yet.";
   return folio(w, h, "Top Languages", description, ({ heading, body }) =>
     sheet(w, h) +
-    heading("Top Languages", 23, 52, 35) +
-    rule(24, 68, 368) +
+    panel(14, 14, 364, 55, C.gilt) +
+    heading("Top Languages", 23, 54, 35) +
     rows.map(({ name, pct }, i) => {
       const y = 94 + i * 31;
       const bar = Math.min(115, Math.max(2, pct / rows[0].pct * 115));
@@ -74,8 +77,8 @@ export function activitySvg(data) {
     : "No weekly contribution data has been collected yet.";
   return folio(w, h, "Recent Activity", description, ({ heading, body }) =>
     sheet(w, h) +
-    heading("Recent Activity", 23, 52, 35) +
-    rule(24, 68, 368) +
+    panel(14, 14, 364, 55, C.teal) +
+    heading("Recent Activity", 23, 54, 35, { fill: C.ivory }) +
     body(data ? `${data.total} contributions · peak week ${peak}` : "Awaiting the first refresh", 24, 98, 15, { fill: C.muted }) +
     [115, 155, 195, base].map((y) => rule(left, y, right)).join("") +
     weeks.map((v, i) => {
