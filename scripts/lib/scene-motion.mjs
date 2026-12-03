@@ -81,9 +81,30 @@ export const chapterScenes = {
       78% { opacity: .12; transform: scale(1) }
     }
     .lock { transform-origin: 0 0; animation: lock-on 7.4s ease-in-out -1.2s infinite }
-  `, `<g transform="translate(205 88)"><g class="lock" opacity="0" fill="none" stroke="#ebbd77" stroke-width="1.5" stroke-linecap="round">
+    @keyframes iris-scan {
+      0%, 31% { opacity: 0; transform: translateX(-50px) }
+      41% { opacity: .62 }
+      57% { opacity: .54 }
+      69%, 100% { opacity: 0; transform: translateX(50px) }
+    }
+    .iris-scan { animation: iris-scan 7.4s ease-in-out -1.2s infinite }
+  `, `<g transform="translate(205 88)">
+    <defs>
+      <clipPath id="iris-aperture"><ellipse rx="49" ry="31"/></clipPath>
+      <linearGradient id="iris-scan-light">
+        <stop stop-color="#f2c57f" stop-opacity="0"/><stop offset="1" stop-color="#ffe2a6" stop-opacity=".45"/>
+      </linearGradient>
+    </defs>
+    <g clip-path="url(#iris-aperture)">
+      <g class="iris-scan" opacity="0">
+        <path d="M-8-32H0v64h-8Z" fill="url(#iris-scan-light)"/>
+        <path d="M0-32v64" stroke="#ffe2a6" stroke-width="1.4"/>
+      </g>
+    </g>
+    <g class="lock" opacity="0" fill="none" stroke="#ebbd77" stroke-width="1.5" stroke-linecap="round">
     <path d="M-30-36h-10v10m70-10h10v10m0 52v10H30m-60 0h-10V26"/>
-  </g></g>`),
+    </g>
+  </g>`),
 };
 
 export function chapterEffects(scene) {

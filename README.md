@@ -12,7 +12,7 @@
 <!-- TODO: add metric -->
 
 <a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent"><img src="assets/comic-issue/chapter-3.svg" alt="Chapter III · THE SEALED SCROLL. ASHA Voice Logging Agent. Turns Hindi, English and Marwari home-visit reports into structured health records, with rule-based IMNCI triage. 139 automated tests. Stack: Next.js, TypeScript, Supabase, Sarvam Saaras v3." width="392"></a>
-<a href="https://github.com/alpha730/DUO-Game"><img src="assets/comic-issue/chapter-4-dragon-eye.svg" alt="Chapter IV · DRAGONFIRE. Decade Hunt. Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks. Played at a campus event on Oct 22, 2026. Stack: React, TypeScript, MindAR, Firebase." width="392"></a>
+<a href="https://github.com/alpha730/DUO-Game"><img src="assets/comic-issue/chapter-4-dragon-scan.svg" alt="Chapter IV · DRAGONFIRE. Decade Hunt. Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks. Played at a campus event on Oct 22, 2026. Stack: React, TypeScript, MindAR, Firebase." width="392"></a>
 
 <img src="assets/comic-issue/chain.svg" alt="The Maester's Chain, one link for each discipline. Languages: Python, Java. Ml / Dl: PyTorch, scikit-learn. Llms &amp; Agents: LangGraph, LangChain, CrewAI, RAG, vector DBs. Geospatial: Rasterio/GDAL, GeoPandas, Sentinel-1/2, STAC. Web: React, Node.js, Next.js, TypeScript. Tools: Git, Supabase, Vercel, Render, n8n." width="800">
 
