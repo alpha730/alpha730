@@ -7,17 +7,11 @@
 
 <img src="assets/comic-issue/chapters-title.svg" alt="Selected work, projects told as chapters" width="800">
 
-<a href="https://github.com/alpha730/Prompt-injection-Tester-"><img src="assets/comic-issue/chapter-1.svg" alt="Chapter I · THE WALL. Prompt-injection robustness study. Stress-tested a remote-sensing agent across six Indian regions. Task success ranged from 96.5–100%. 0 of 600 attacked runs led to a harmful action. Task success 96.5-100%.. Stack: LangGraph, Qwen via Groq, Sentinel-1/2, ERA5." width="392"></a>
-<a href="https://github.com/alpha730/sih-project"><img src="assets/comic-issue/chapter-2.svg" alt="Chapter II · THE RAVEN'S EYE. Earth Observation Agent. Ask questions about places using radar and optical satellite imagery in an agentic remote-sensing platform. Visual question answering on SAR + optical imagery. Stack: Python, PyTorch, LangGraph, Rasterio." width="392"></a>
-<!-- TODO: add metric -->
+<a href="https://github.com/alpha730/Prompt-injection-Tester-"><img src="assets/comic-issue/chapter-1.svg" alt="Chapter I · THE WALL. Prompt-injection robustness study. Stress-tested a remote-sensing agent across six Indian regions. Task success ranged from 96.5–100%. 0 of 600 attacked runs led to a harmful action. Task success 96.5-100%.. Stack: LangGraph, Qwen via Groq, Sentinel-1/2, ERA5." width="392"></a> <a href="https://github.com/alpha730/sih-project"><img src="assets/comic-issue/chapter-2.svg" alt="Chapter II · THE RAVEN'S EYE. Earth Observation Agent. Ask questions about places using radar and optical satellite imagery in an agentic remote-sensing platform. Visual question answering on SAR + optical imagery. Stack: Python, PyTorch, LangGraph, Rasterio." width="392"></a>
 
-<a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent"><img src="assets/comic-issue/chapter-3.svg" alt="Chapter III · THE SEALED SCROLL. ASHA Voice Logging Agent. Turns Hindi, English and Marwari home-visit reports into structured health records, with rule-based IMNCI triage. 139 automated tests. Stack: Next.js, TypeScript, Supabase, Sarvam Saaras v3." width="392"></a>
-<a href="https://github.com/alpha730/DUO-Game"><img src="assets/comic-issue/chapter-4-dragon-scan.svg" alt="Chapter IV · DRAGONFIRE. Decade Hunt. Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks. Played at a campus event on Oct 22, 2026. Stack: React, TypeScript, MindAR, Firebase." width="392"></a>
+<a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent"><img src="assets/comic-issue/chapter-3.svg" alt="Chapter III · THE SEALED SCROLL. ASHA Voice Logging Agent. Turns Hindi, English and Marwari home-visit reports into structured health records, with rule-based IMNCI triage. 139 automated tests. Stack: Next.js, TypeScript, Supabase, Sarvam Saaras v3." width="392"></a> <a href="https://github.com/alpha730/DUO-Game"><img src="assets/comic-issue/chapter-4-dragon-scan.svg" alt="Chapter IV · DRAGONFIRE. Decade Hunt. Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks. Played at a campus event on Oct 22, 2026. Stack: React, TypeScript, MindAR, Firebase." width="392"></a>
 
-<a href="https://github.com/ekjot9105-commits/DRISHTI"><img src="assets/comic-issue/chapter-5.svg" alt="Chapter V · THE WATCHTOWER. DRISHTI. Monitors CCTV feeds for fires, crashes, and other incidents, then raises alerts as they happen. Runs on CPU with existing cameras. Stack: Python, FastAPI, OpenCV, YOLOv8, React." width="392"></a>
-<!-- TODO: add metric -->
-<a href="https://github.com/alpha730/Cherry"><img src="assets/comic-issue/chapter-6.svg" alt="Chapter VI · THE LEDGER. Cherry. Shows Amazon.in sellers how AI shoppers find and pick products, then suggests listing improvements. 8 AI buyer personas + Google AI Mode. Stack: Next.js, FastAPI, LangGraph, Supabase." width="392"></a>
-<!-- TODO: add metric -->
+<a href="https://github.com/ekjot9105-commits/DRISHTI"><img src="assets/comic-issue/chapter-5.svg" alt="Chapter V · THE WATCHTOWER. DRISHTI. Monitors CCTV feeds for fires, crashes, and other incidents, then raises alerts as they happen. Runs on CPU with existing cameras. Stack: Python, FastAPI, OpenCV, YOLOv8, React." width="392"></a> <a href="https://github.com/alpha730/Cherry"><img src="assets/comic-issue/chapter-6.svg" alt="Chapter VI · THE LEDGER. Cherry. Shows Amazon.in sellers how AI shoppers find and pick products, then suggests listing improvements. 8 AI buyer personas + Google AI Mode. Stack: Next.js, FastAPI, LangGraph, Supabase." width="392"></a>
 
 <img src="assets/comic-issue/chain.svg" alt="The Maester's Chain, one link for each discipline. Languages: Python, Java. Ml / Dl: PyTorch, scikit-learn. Llms &amp; Agents: LangGraph, LangChain, CrewAI, RAG, vector DBs. Geospatial: Rasterio/GDAL, GeoPandas, Sentinel-1/2, STAC. Web: React, Node.js, Next.js, TypeScript. Tools: Git, Supabase, Vercel, Render, n8n." width="800">
 
@@ -31,3 +25,7 @@
 <p><a href="https://github.com/alpha730/Prompt-injection-Tester-">I · The Wall</a> · <a href="https://github.com/alpha730/sih-project">II · The Raven's Eye</a> · <a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent">III · The Sealed Scroll</a> · <a href="https://github.com/alpha730/DUO-Game">IV · Dragonfire</a> · <a href="https://github.com/ekjot9105-commits/DRISHTI">V · The Watchtower</a> · <a href="https://github.com/alpha730/Cherry">VI · The Ledger</a></p>
 
 </div>
+
+<!-- TODO: add metric -->
+<!-- TODO: add metric -->
+<!-- TODO: add metric -->
