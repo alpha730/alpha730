@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 
 const ATLAS = JSON.parse(readFileSync(new URL("./glyphs.json", import.meta.url), "utf8"));
-const PREFIX = { bangers: "b", comic: "c" };
+const PREFIX = { serif: "e", sans: "s" };
 
 export class Type {
   constructor() {

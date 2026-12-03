@@ -18,13 +18,14 @@
         "Sentinel-1/2",
         "ERA5"
       ],
-      "art": "wall.png",
-      "artAlt": "Pixel art: a towering wall of ice at night with torches along the top, arrows stuck in the ice and a dark pine forest at its foot",
-      "blurb": "Prompt-injection robustness study. 600 attacked runs, none led to a harmful action. Task success 96.5–100%."
+      "art": "wall.jpg",
+      "artAlt": "An ice wall towers over a torchlit gate and snow-covered pines",
+      "blurb": "Stress-tested a remote-sensing agent across six Indian regions. Task success ranged from 96.5–100%.",
+      "highlight": "0 harmful actions in 600 attacked runs"
     },
     {
       "banner": "II · THE RAVEN'S EYE",
-      "title": "AI-Powered Remote Sensing Analysis Platform",
+      "title": "Earth Observation Agent",
       "repo": "sih-project",
       "description": "Agentic Earth-observation system on SAR + optical imagery with visual question answering (VQA).",
       "result": null,
@@ -34,9 +35,10 @@
         "LangGraph",
         "Rasterio"
       ],
-      "art": "raven.png",
-      "artAlt": "Pixel art: a black raven with a red eye perched on a branch in front of a full moon",
-      "blurb": "Agentic Earth-observation platform: SAR + optical imagery with visual question answering."
+      "art": "raven.jpg",
+      "artAlt": "A moonlit raven overlooks a valley with winding rivers and patchwork fields",
+      "blurb": "Ask questions about places using radar and optical satellite imagery in an agentic remote-sensing platform.",
+      "highlight": "Visual question answering on SAR + optical imagery"
     },
     {
       "banner": "III · THE SEALED SCROLL",
@@ -50,13 +52,14 @@
         "Supabase",
         "Sarvam Saaras v3"
       ],
-      "art": "scroll.png",
-      "artAlt": "Pixel art: an unrolled parchment scroll with handwriting and a red wax seal, a quill and a lit candle on a wooden table",
-      "blurb": "Voice agent turning Hindi, English and Marwari home-visit reports into sealed, structured health records."
+      "art": "scroll.jpg",
+      "artAlt": "A wax-sealed folio, quill and inkwell rest on a candlelit desk",
+      "blurb": "Turns Hindi, English and Marwari home-visit reports into structured health records, with rule-based IMNCI triage.",
+      "highlight": "139 automated tests"
     },
     {
       "banner": "IV · DRAGONFIRE",
-      "title": "Decade Hunt: Duolingo English Test AR game",
+      "title": "Decade Hunt",
       "repo": "DUO-Game",
       "description": "AR game for Duolingo's 10-year campaign. Scan posters to catch \"Lingos\"; level system with streaks.",
       "result": "Played at a campus event on Oct 22, 2026",
@@ -66,9 +69,10 @@
         "MindAR",
         "Firebase"
       ],
-      "art": "dragon.png",
-      "artAlt": "Pixel art: a dragon with red wings breathing a jet of fire over dark mountains at dusk, framed by AR viewfinder corners",
-      "blurb": "AR game for Duolingo's 10-year campaign, played at a campus event. Scan posters, catch Lingos."
+      "art": "dragon.jpg",
+      "artAlt": "A red-black dragon flies above jagged volcanic cliffs",
+      "blurb": "Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks.",
+      "highlight": "Played at a campus event · Oct 22, 2026"
     }
   ],
   "chain": [

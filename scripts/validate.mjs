@@ -34,10 +34,12 @@ for (const t of imgs) {
 }
 
 // ---- assets ----
-// The comic design: exactly these SVGs (plus live-data.json), nothing left from earlier designs.
+// All eleven chronicle panels are self-contained SVG images.
 const EXPECTED = ["hero.svg", "chapters-title.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg", "chapter-4.svg",
   "chain.svg", "watch.svg", "languages.svg", "activity.svg", "footer.svg"];
-const HERO_CAP = 150 * 1024, CAP = 90 * 1024;
+const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg",
+  "chapter-4.svg", "chain.svg", "footer.svg"]);
+const ILLUSTRATED_CAP = 280 * 1024, CAP = 90 * 1024;
 const PHONE = 330; // GitHub's README width on a ~360px phone
 const dir = path.join(root, "assets");
 const present = (await readdir(dir)).filter((f) => f.endsWith(".svg"));
@@ -47,7 +49,7 @@ const svgs = {};
 for (const f of present) {
   const p = path.join(dir, f);
   const size = (await stat(p)).size;
-  const cap = f === "hero.svg" ? HERO_CAP : CAP;
+  const cap = ILLUSTRATED.has(f) ? ILLUSTRATED_CAP : CAP;
   if (size > cap) fail(`${f} is ${size} bytes (cap ${cap})`);
   const s = await readFile(p, "utf8");
   svgs[f] = s;
@@ -59,7 +61,13 @@ for (const f of present) {
   if (!w || w > 800) fail(`${f} width ${w} is missing or >800`);
   if (!/<title id="t">[^<]+/.test(s) || !/<desc id="d">[^<]+/.test(s)) fail(`${f} lacks <title>/<desc>`);
   if (/(?:href|src)="https?:|url\(\s*["']?https?:|@import/i.test(s)) fail(`${f} references an external resource`);
-  for (const m of s.matchAll(/href="data:([^;,]+)/g)) if (m[1] !== "image/png") fail(`${f} embeds ${m[1]} (only PNG pixel art is expected)`);
+  const embedded = [...s.matchAll(/href="data:([^;,]+);base64,([A-Za-z0-9+/=]+)"/g)];
+  if (embedded.length !== Number(ILLUSTRATED.has(f))) fail(`${f} has an unexpected embedded image count`);
+  for (const [, format, source] of embedded) {
+    if (format !== "image/jpeg" || Buffer.from(source.slice(0, 4), "base64").toString("hex") !== "ffd8ff") {
+      fail(`${f} does not embed a valid JPEG illustration`);
+    }
+  }
 
   // every animation must live inside the reduced-motion guard
   const guard = s.indexOf("@media (prefers-reduced-motion: no-preference)");
@@ -100,7 +108,9 @@ for (const f of present) {
 // "JECRC" is tolerated only on a line that is the Dragonfire campus-event fact.
 const BANNED = [/CGPA/i, /B\.Tech/i, /JECRC/i, /Qualfocus/i, /\bIBM\b/, /Coursera/i, /Certificate/i];
 const scoped = { "README.md": readme, "profile.config.json": await readFile(path.join(root, "profile.config.json"), "utf8") };
-for (const [f, s] of Object.entries(svgs)) scoped[`assets/${f}`] = s;
+for (const [f, s] of Object.entries(svgs)) {
+  scoped[`assets/${f}`] = s.replace(/href="data:[^"]+"/g, "");
+}
 for (const [f, s] of Object.entries(scoped))
   for (const line of s.split("\n"))
     for (const re of BANNED) {

@@ -1,15 +1,15 @@
-// Dev-only: bakes glyph outlines, advances and kerning for the two comic fonts into
+// Dev-only: bakes glyph outlines, advances and kerning for the profile fonts into
 // scripts/lib/glyphs.json, so SVG text can be drawn as paths with no runtime
 // dependency (the GitHub Action renders live stats without `npm install`).
 //   node scripts/art/build-glyphs.mjs
-// Fonts (SIL OFL 1.1, licences beside them): Bangers Regular, Comic Neue Bold.
+// Fonts (SIL OFL 1.1, licences beside them): EB Garamond and Source Sans 3.
 import opentype from "opentype.js";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FONTS = { bangers: "Bangers-Regular.ttf", comic: "ComicNeue-Bold.ttf" };
+const FONTS = { serif: "EBGaramond.ttf", sans: "SourceSans3.ttf" };
 // Printable ASCII plus the few typographic characters the profile uses.
 const CHARS = [...Array(95)].map((_, i) => String.fromCharCode(32 + i)).join("") + "·©–—…→’“”";
 
