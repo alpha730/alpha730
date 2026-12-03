@@ -13,14 +13,14 @@ import { watchSvg, langSvg, activitySvg } from "./lib/live.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(await readFile(path.join(root, "profile.config.json"), "utf8"));
 const assets = path.join(root, "assets");
-const out = path.join(assets, "chronicle");
+const out = path.join(assets, "living-chronicle");
 await mkdir(out, { recursive: true });
 const write = (name, svg) => writeFile(path.join(out, name), svg);
 const { person, missions } = cfg;
 const repoUrl = (m) => `https://github.com/${person.github}/${m.repo}`;
 
 // ---------- README.md, generated so its text always matches the art ----------
-const img = (name, alt, width) => `<img src="assets/chronicle/${name}" alt="${esc(alt)}" width="${width}">`;
+const img = (name, alt, width) => `<img src="assets/living-chronicle/${name}" alt="${esc(alt)}" width="${width}">`;
 const chapterAlt = (m) => `Chapter ${m.banner}. ${m.title}. ${m.blurb} ${m.result ?? m.highlight}. Stack: ${m.stack.join(", ")}.`;
 const cardLink = (m, i) => `<a href="${repoUrl(m)}">${img(`chapter-${i + 1}.svg`, chapterAlt(m), 392)}</a>`;
 const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bIi+\b|\bIv\b/gi, (r) => r.toUpperCase()).replace(/'S\b/g, "'s");

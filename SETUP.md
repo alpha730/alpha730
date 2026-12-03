@@ -55,10 +55,12 @@ A character missing from the atlas is drawn as `?`.
 
 The seven source JPEGs are in `scripts/art/chronicle/` beside the ImageGen prompts. The build embeds them directly in the cover, chapter, chain, and closing SVGs. The daily stats workflow draws its own vector panels. To update a scene, replace its JPEG and run the build and render commands below.
 
+The README loads each SVG as an image. The artwork and text render as a complete still composition with reduced motion enabled. With motion enabled, each SVG runs its own CSS effects.
+
 ## Rebuilding locally
 ```sh
 npm install        # dev tools only: resvg (PNG previews) and opentype.js (glyph atlas)
-npm run build      # regenerate assets/chronicle/ SVGs and README.md from profile.config.json
+npm run build      # regenerate assets/living-chronicle/ SVGs and README.md from profile.config.json
 npm run render     # PNG previews in preview/ (desktop + 330px, light and dark README composites)
 npm run validate   # README, asset, text-size and scope checks
 ```

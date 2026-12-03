@@ -1,5 +1,18 @@
 import { C, folio, lozenge, rect, rule, sheet } from "./book.mjs";
 
+const torchMotion = `
+  @keyframes torch {
+    0%, 100% { transform: scale(.88, .86); fill: #792f39 }
+    37% { transform: scale(1.05, 1.18); fill: #b05a31 }
+    62% { transform: scale(.92, .95); fill: #8d4931 }
+  }
+  .torch { transform-box: fill-box; transform-origin: center bottom; animation: torch 2.4s ease-in-out var(--phase) infinite }
+`;
+const ledgerMotion = `
+  @keyframes ink-dry { 0% { opacity: .54 } 100% { opacity: 1 } }
+  .fresh-ink { animation: ink-dry 1.15s ease-out var(--phase) both }
+`;
+
 // Both the offline build and the daily workflow draw from the same saved data shapes.
 export function watchSvg(data) {
   const w = 800, h = 283;
@@ -16,7 +29,7 @@ export function watchSvg(data) {
     const lamps = weeks.map((v, i) => {
       const x = 79 + i * 12.6;
       return v > 0
-        ? `<path d="M${x} 188q6 6 3 11a3.6 3.6 0 1 1-6-4q2 1 3-7Z" fill="${C.wine}"/>`
+        ? `<path class="torch" d="M${x} 188q6 6 3 11a3.6 3.6 0 1 1-6-4q2 1 3-7Z" fill="${C.wine}" style="--phase:-${(i % 7) * 0.32}s"/>`
         : `<circle cx="${x}" cy="198" r="2" fill="#9f8867"/>`;
     }).join("");
     return sheet(w, h) +
@@ -26,7 +39,7 @@ export function watchSvg(data) {
       body("Public contributions · last 12 months", 42, 149, 25, { fill: C.muted }) +
       wall + lamps +
       body(note, 42, 252, 25, { fill: C.muted });
-  });
+  }, torchMotion);
 }
 
 export function langSvg(data) {
@@ -44,10 +57,10 @@ export function langSvg(data) {
       const bar = Math.min(115, Math.max(2, pct / rows[0].pct * 115));
       return body(name, 24, y + 9, 15) +
         rect(154, y, 115, 9, "#dcc7a7") +
-        rect(154, y, bar, 9, i === 0 ? C.wine : C.gold) +
+        rect(154, y, bar, 9, i === 0 ? C.wine : C.gold, `class="fresh-ink" style="--phase:${i * 80}ms"`) +
         body(`${pct < 0.1 ? "<0.1" : pct.toFixed(1)}%`, 368, y + 9, 15, { anchor: "end" });
     }).join("") +
-    body(rows.length ? `Public, non-fork repos · by bytes · ${data.date}` : "Awaiting the first refresh", 24, 298, 13, { fill: C.muted }));
+    body(rows.length ? `Public, non-fork repos · by bytes · ${data.date}` : "Awaiting the first refresh", 24, 298, 13, { fill: C.muted }), ledgerMotion);
 }
 
 export function activitySvg(data) {
@@ -69,10 +82,11 @@ export function activitySvg(data) {
       const bar = v ? Math.max(3, Math.round(v / peak * 120)) : 2;
       const x = left + (26 - weeks.length + i) * step + 2;
       return rect(x.toFixed(2), base - bar, (step - 4).toFixed(2), bar,
-        v === 0 ? C.edge : v === peak ? C.wine : C.gold);
+        v === 0 ? C.edge : v === peak ? C.wine : C.gold,
+        v ? `class="fresh-ink" style="--phase:${i * 24}ms"` : "");
     }).join("") +
     lozenge(left, 253, 2) + lozenge(right, 253, 2) +
     body("26 weeks ago", left + 8, 257, 13, { fill: C.muted }) +
     body("Latest week", right - 8, 257, 13, { anchor: "end", fill: C.muted }) +
-    body(data ? `Public contributions · ${data.date}` : "Public contributions", 24, 298, 13, { fill: C.muted }));
+    body(data ? `Public contributions · ${data.date}` : "Public contributions", 24, 298, 13, { fill: C.muted }), ledgerMotion);
 }

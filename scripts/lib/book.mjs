@@ -25,7 +25,7 @@ export function words(max, T, font, size, copy) {
   return [...lines, line];
 }
 
-export function folio(width, height, title, description, compose) {
+export function folio(width, height, title, description, compose, motion = "") {
   const T = new Type();
   const set = (font, copy, x, y, size, extra = {}) =>
     T.text(font, copy, { x, y, size, fill: C.ink, ...extra });
@@ -38,6 +38,9 @@ export function folio(width, height, title, description, compose) {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title><desc id="d">${esc(description)}</desc>
+${motion ? `<style>@media (prefers-reduced-motion: no-preference) {
+${motion.trim()}
+}</style>` : ""}
 <defs>${T.defs()}<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff6e3"/><stop offset=".6" stop-color="${C.paper}"/><stop offset="1" stop-color="#ead8b9"/></linearGradient>
 <linearGradient id="shade"><stop stop-color="#0b141b" stop-opacity=".96"/><stop offset=".5" stop-color="#0b141b" stop-opacity=".73"/><stop offset=".8" stop-color="#0b141b" stop-opacity=".09"/><stop offset="1" stop-color="#0b141b" stop-opacity="0"/></linearGradient></defs>
 ${art}

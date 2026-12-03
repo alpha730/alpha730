@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "project": {
+    "name": "alpha730-profile",
+    "productType": "GitHub profile README",
+    "stack": ["Node.js", "SVG", "CSS"]
+  },
+  "sources": {
+    "tokens": ["scripts/lib/book.mjs"],
+    "components": ["scripts/lib/chapters.mjs", "scripts/lib/live.mjs"],
+    "assets": [
+      "assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "unknown",
+    "colors": {},
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {
+      "medium": "CSS inside self-contained SVG image documents",
+      "reducedMotion": "Complete still composition"
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": ["Keep every panel readable as a self-contained SVG in the GitHub README."],
+    "avoid": []
+  },
+  "decisions": [
+    "Present the profile as an illustrated chronicle. Animate details of the scenery and data so each project has its own visual beat, while keeping the artwork and typography stable."
+  ],
+  "evidence": [],
+  "generatedAt": "2026-12-03T08:12:59.241Z"
+}

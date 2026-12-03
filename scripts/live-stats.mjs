@@ -1,4 +1,4 @@
-// Regenerates assets/chronicle/{watch,languages,activity}.svg from the GitHub API.
+// Regenerates assets/living-chronicle/{watch,languages,activity}.svg from the GitHub API.
 // Auth: GITHUB_TOKEN from the environment only (the Action's built-in token).
 // With that token, contribution data covers PUBLIC contributions only.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -64,7 +64,7 @@ const rows = Object.entries(bytes)
   .map(([name, v]) => ({ name, pct: (v / sum) * 100 }));
 
 const assets = path.join(root, "assets");
-const out = path.join(assets, "chronicle");
+const out = path.join(assets, "living-chronicle");
 await mkdir(out, { recursive: true });
 // Raw numbers are kept beside the SVGs so a theme rebuild (build.mjs) can re-render them offline.
 const live = {

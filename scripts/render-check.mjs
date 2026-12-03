@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const assets = path.join(root, "assets", "chronicle");
+const assets = path.join(root, "assets", "living-chronicle");
 const out = path.join(root, "preview");
 const heroOnly = process.argv.includes("--hero");
 const PHONE = 330; // GitHub's README width on a ~360px phone

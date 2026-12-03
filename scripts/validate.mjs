@@ -41,7 +41,7 @@ const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chap
   "chapter-4.svg", "chain.svg", "footer.svg"]);
 const ILLUSTRATED_CAP = 280 * 1024, CAP = 90 * 1024;
 const PHONE = 330; // GitHub's README width on a ~360px phone
-const assetPrefix = "assets/chronicle";
+const assetPrefix = "assets/living-chronicle";
 const dir = path.join(root, assetPrefix);
 const present = (await readdir(dir)).filter((f) => f.endsWith(".svg"));
 for (const f of EXPECTED) if (!present.includes(f)) fail(`${assetPrefix}/${f} is missing`);
@@ -70,11 +70,14 @@ for (const f of present) {
     }
   }
 
-  // every animation must live inside the reduced-motion guard
-  const guard = s.indexOf("@media (prefers-reduced-motion: no-preference)");
-  const outside = guard < 0 ? s : s.slice(0, guard);
-  if (/animation\s*:|@keyframes/.test(outside)) fail(`${f} has animation outside the prefers-reduced-motion guard`);
-  if (guard < 0 && /animation/.test(s)) fail(`${f} animates without a reduced-motion rule`);
+  const styles = [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)];
+  const protectedMotion = styles.length === 1 &&
+    /^@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*@keyframes [\s\S]*\}$/.test(styles[0][1].trim());
+  if (!protectedMotion) fail(`${f} lacks animation within the reduced-motion guard`);
+  const outside = s.replace(/<style>[\s\S]*?<\/style>/g, "");
+  if (/animation(?:-[a-z]+)?\s*:|<animate\b|<animate\w+\b|<set\b/.test(outside)) {
+    fail(`${f} has animation outside the reduced-motion guard`);
+  }
 
   // Real text must stay >= 10px at GitHub's phone width. Each text run records its
   // displayed size in data-fs. Wide-only (.wd) text is hidden at or below the SVG's
