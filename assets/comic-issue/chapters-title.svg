@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="96" viewBox="0 0 800 96" role="img" aria-labelledby="t d">
-<title id="t">Selected work</title><desc id="d">Four projects told in comic panels.</desc>
+<title id="t">Selected work</title><desc id="d">Projects told in comic panels.</desc>
 <style>@media (prefers-reduced-motion: no-preference) {
 @keyframes section-arrow { 0%, 100% { transform: translateX(-5px) } 40% { transform: translateX(0) } }
       .section-arrow { animation: section-arrow 6s ease-in-out infinite }

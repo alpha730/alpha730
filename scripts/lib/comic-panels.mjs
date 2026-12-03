@@ -18,6 +18,14 @@ const actions = {
     ["SCAN POSTER", "M6 10V4h9m12 0h9v6m0 14v6h-9m-12 0H6v-6M3 17h36"],
     ["CATCH LINGOS", "M21 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"],
   ],
+  "drishti.jpg": [
+    ["WATCH FEEDS", "M3 6h26v19H3zM29 12l10-6v19l-10-6"],
+    ["SEND ALERTS", "M21 3 38 28H4ZM21 12v7m0 4v1"],
+  ],
+  "cherry.jpg": [
+    ["AUDIT LISTING", "M4 4h17v22H4zM8 10h9m-9 5h7m19 5 5 7M34 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"],
+    ["REWRITE COPY", "M15 4H5v23h23v-9M12 19l2-6L30 2l5 5-16 11zM27 5l5 5"],
+  ],
 };
 
 export function actionStrip(art, label) {

@@ -17,13 +17,13 @@ const out = path.join(assets, "comic-issue");
 await mkdir(out, { recursive: true });
 const write = (name, svg) => writeFile(path.join(out, name), svg);
 const { person, missions } = cfg;
-const repoUrl = (m) => `https://github.com/${person.github}/${m.repo}`;
+const repoUrl = (m) => `https://github.com/${m.owner ?? person.github}/${m.repo}`;
 
 // ---------- README.md, generated so its text always matches the art ----------
 const img = (name, alt, width) => `<img src="assets/comic-issue/${name}" alt="${esc(alt)}" width="${width}">`;
 const chapterAlt = (m) => `Chapter ${m.banner}. ${m.title}. ${m.blurb} ${m.result ?? m.highlight}. Stack: ${m.stack.join(", ")}.`;
 const cardLink = (m, i) => `<a href="${repoUrl(m)}">${img(chapterFilename(m, i), chapterAlt(m), 392)}</a>`;
-const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bIi+\b|\bIv\b/gi, (r) => r.toUpperCase()).replace(/'S\b/g, "'s");
+const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/^[ivxlcdm]+(?= · )/i, (r) => r.toUpperCase()).replace(/'S\b/g, "'s");
 
 function readme() {
   const rows = [];
@@ -44,7 +44,7 @@ function readme() {
 
 <p><a href="${person.portfolio}"><b>Portfolio</b></a> · <a href="https://github.com/${person.github}"><b>GitHub</b></a></p>
 
-${img("chapters-title.svg", "Selected work, four projects told as chapters", 800)}
+${img("chapters-title.svg", "Selected work, projects told as chapters", 800)}
 
 ${rows.join("\n\n")}
 

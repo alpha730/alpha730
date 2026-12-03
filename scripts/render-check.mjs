@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { chapterFilename } from "./lib/chapters.mjs";
+import { esc } from "./lib/book.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "assets", "comic-issue");
@@ -86,15 +87,17 @@ function composite(mode, W, pad, mobile) {
   linkLine("Portfolio · GitHub");
   y += 14;
   row("chapters-title.svg");
-  pair(chapters[0], chapters[1]);
-  pair(chapters[2], chapters[3]);
+  for (let i = 0; i < chapters.length; i += 2) {
+    if (chapters[i + 1]) pair(chapters[i], chapters[i + 1]);
+    else row(chapters[i], 392);
+  }
   row("chain.svg");
   row("watch.svg");
   pair("languages.svg", "activity.svg");
   row("footer.svg");
-  const ch = cfg.missions.map((m) => m.banner.replace("&", "&amp;"));
-  if (mobile) { linkLine(ch.slice(0, 2).join(" · ")); linkLine(ch.slice(2).join(" · ")); }
-  else linkLine(ch.join(" · "));
+  const ch = cfg.missions.map((m) => esc(m.banner));
+  const linksPerLine = mobile ? 2 : 4;
+  for (let i = 0; i < ch.length; i += linksPerLine) linkLine(ch.slice(i, i + linksPerLine).join(" · "));
   const H = Math.ceil(y + pad + 6);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${page}"/>${parts}</svg>`;
 }

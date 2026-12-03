@@ -74,6 +74,31 @@
       "artAlt": "A single amber dragon eye emerges from dark, inked scales",
       "blurb": "Built for the Duolingo English Test’s 10-year campaign. Players scanned posters to catch Lingos and build streaks.",
       "highlight": "Played at a campus event · Oct 22, 2026"
+    },
+    {
+      "banner": "V · THE WATCHTOWER",
+      "title": "DRISHTI",
+      "repo": "DRISHTI",
+      "owner": "ekjot9105-commits",
+      "description": "Real-time safety monitoring for existing CCTV systems, with alerts for fires, crashes, and other incidents.",
+      "result": null,
+      "stack": ["Python", "FastAPI", "OpenCV", "YOLOv8", "React"],
+      "art": "drishti.jpg",
+      "artAlt": "An amber lantern glows on a stone watchtower above a dark town",
+      "blurb": "Monitors CCTV feeds for fires, crashes, and other incidents, then raises alerts as they happen.",
+      "highlight": "Runs on CPU with existing cameras"
+    },
+    {
+      "banner": "VI · THE LEDGER",
+      "title": "Cherry",
+      "repo": "Cherry",
+      "description": "Audits Amazon.in listings to measure AI shopping visibility and suggests evidence-based rewrites.",
+      "result": null,
+      "stack": ["Next.js", "FastAPI", "LangGraph", "Supabase"],
+      "art": "cherry.jpg",
+      "artAlt": "A quill hovers over an illustrated merchant ledger with a lantern entry circled in red",
+      "blurb": "Shows Amazon.in sellers how AI shoppers find and pick products, then suggests listing improvements.",
+      "highlight": "8 AI buyer personas + Google AI Mode"
     }
   ],
   "chain": [

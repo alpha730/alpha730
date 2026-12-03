@@ -105,6 +105,17 @@ export const chapterScenes = {
     <path d="M-30-36h-10v10m70-10h10v10m0 52v10H30m-60 0h-10V26"/>
     </g>
   </g>`),
+  "drishti.jpg": figure("A lantern signals from the tower", `
+    @keyframes alert-glow { 0%, 100% { opacity: .24 } 45% { opacity: .65 } }
+    .alert-glow { animation: alert-glow 4s ease-in-out infinite }
+  `, `<defs><radialGradient id="lantern"><stop stop-color="#ffd891" stop-opacity=".75"/><stop offset="1" stop-color="#ff9d44" stop-opacity="0"/></radialGradient></defs>
+  <ellipse class="alert-glow" cx="186" cy="58" rx="45" ry="36" fill="url(#lantern)" opacity=".24"/>`),
+
+  "cherry.jpg": figure("One entry stands out", `
+    @keyframes ledger-light { 0%, 100% { opacity: .12 } 50% { opacity: .42 } }
+    .ledger-light { animation: ledger-light 6s ease-in-out infinite }
+  `, `<defs><radialGradient id="page-light"><stop stop-color="#ffe8b7" stop-opacity=".53"/><stop offset="1" stop-color="#ffe8b7" stop-opacity="0"/></radialGradient></defs>
+  <ellipse class="ledger-light" cx="184" cy="91" rx="88" ry="62" fill="url(#page-light)" opacity=".12"/>`),
 };
 
 export function chapterEffects(scene) {

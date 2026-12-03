@@ -35,7 +35,7 @@ for (const t of imgs) {
 }
 
 // ---- assets ----
-// All eleven chronicle panels are self-contained SVG images.
+// The chronicle panels are self-contained SVG images.
 const chapters = cfgJson.missions.map(chapterFilename);
 const EXPECTED = ["hero.svg", "chapters-title.svg", ...chapters,
   "chain.svg", "watch.svg", "languages.svg", "activity.svg", "footer.svg"];

@@ -32,7 +32,7 @@ export function hero(person) {
 }
 
 export function chaptersTitle() {
-  return folio(800, 96, "Selected work", "Four projects told in comic panels.", ({ heading, body }) =>
+  return folio(800, 96, "Selected work", "Projects told in comic panels.", ({ heading, body }) =>
     sheet(800, 96) + panel(14, 14, 772, 68, C.gilt) +
     '<path d="M396 15h388v66H460Z" fill="url(#dots)"/>' +
     heading("Selected Work", 30, 66, 50) +
