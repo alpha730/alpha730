@@ -41,10 +41,11 @@ const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chap
   "chapter-4.svg", "chain.svg", "footer.svg"]);
 const ILLUSTRATED_CAP = 280 * 1024, CAP = 90 * 1024;
 const PHONE = 330; // GitHub's README width on a ~360px phone
-const dir = path.join(root, "assets");
+const assetPrefix = "assets/chronicle";
+const dir = path.join(root, assetPrefix);
 const present = (await readdir(dir)).filter((f) => f.endsWith(".svg"));
-for (const f of EXPECTED) if (!present.includes(f)) fail(`assets/${f} is missing`);
-for (const f of present) if (!EXPECTED.includes(f)) fail(`assets/${f} is not part of the design (remove it or add it to EXPECTED)`);
+for (const f of EXPECTED) if (!present.includes(f)) fail(`${assetPrefix}/${f} is missing`);
+for (const f of present) if (!EXPECTED.includes(f)) fail(`${assetPrefix}/${f} is not part of the design (remove it or add it to EXPECTED)`);
 const svgs = {};
 for (const f of present) {
   const p = path.join(dir, f);
@@ -101,7 +102,7 @@ for (const f of present) {
     }
   }
   if (!runs) fail(`${f} has no measurable text runs (data-fs)`);
-  if (!used.has(`assets/${f}`)) fail(`assets/${f} is not referenced by README.md`);
+  if (!used.has(`${assetPrefix}/${f}`)) fail(`${assetPrefix}/${f} is not referenced by README.md`);
 }
 
 // ---- coding-only scope: resume details must be gone ----
@@ -109,7 +110,7 @@ for (const f of present) {
 const BANNED = [/CGPA/i, /B\.Tech/i, /JECRC/i, /Qualfocus/i, /\bIBM\b/, /Coursera/i, /Certificate/i];
 const scoped = { "README.md": readme, "profile.config.json": await readFile(path.join(root, "profile.config.json"), "utf8") };
 for (const [f, s] of Object.entries(svgs)) {
-  scoped[`assets/${f}`] = s.replace(/href="data:[^"]+"/g, "");
+  scoped[`${assetPrefix}/${f}`] = s.replace(/href="data:[^"]+"/g, "");
 }
 for (const [f, s] of Object.entries(scoped))
   for (const line of s.split("\n"))

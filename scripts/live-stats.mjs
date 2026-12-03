@@ -1,4 +1,4 @@
-// Regenerates assets/{watch,languages,activity}.svg from the GitHub API.
+// Regenerates assets/chronicle/{watch,languages,activity}.svg from the GitHub API.
 // Auth: GITHUB_TOKEN from the environment only (the Action's built-in token).
 // With that token, contribution data covers PUBLIC contributions only.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -63,7 +63,8 @@ const rows = Object.entries(bytes)
   .slice(0, 6)
   .map(([name, v]) => ({ name, pct: (v / sum) * 100 }));
 
-const out = path.join(root, "assets");
+const assets = path.join(root, "assets");
+const out = path.join(assets, "chronicle");
 await mkdir(out, { recursive: true });
 // Raw numbers are kept beside the SVGs so a theme rebuild (build.mjs) can re-render them offline.
 const live = {
@@ -71,7 +72,7 @@ const live = {
   languages: { rows, date: today },
   activity: { weeks: weekly, total: weekly.reduce((a, b) => a + b, 0), date: today },
 };
-await writeFile(path.join(out, "live-data.json"), JSON.stringify(live, null, 2) + "\n");
+await writeFile(path.join(assets, "live-data.json"), JSON.stringify(live, null, 2) + "\n");
 await writeFile(path.join(out, "watch.svg"), watchSvg(live.watch));
 await writeFile(path.join(out, "languages.svg"), langSvg(live.languages));
 await writeFile(path.join(out, "activity.svg"), activitySvg(live.activity));

@@ -58,7 +58,7 @@ The seven source JPEGs are in `scripts/art/chronicle/` beside the ImageGen promp
 ## Rebuilding locally
 ```sh
 npm install        # dev tools only: resvg (PNG previews) and opentype.js (glyph atlas)
-npm run build      # regenerate every SVG in assets/ and README.md from profile.config.json
+npm run build      # regenerate assets/chronicle/ SVGs and README.md from profile.config.json
 npm run render     # PNG previews in preview/ (desktop + 330px, light and dark README composites)
 npm run validate   # README, asset, text-size and scope checks
 ```
