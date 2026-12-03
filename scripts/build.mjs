@@ -6,7 +6,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { hero, chaptersTitle, chapterCard, chain, footer } from "./lib/chapters.mjs";
+import { hero, chaptersTitle, chapterCard, chapterFilename, chain, footer } from "./lib/chapters.mjs";
 import { esc } from "./lib/book.mjs";
 import { watchSvg, langSvg, activitySvg } from "./lib/live.mjs";
 
@@ -22,7 +22,7 @@ const repoUrl = (m) => `https://github.com/${person.github}/${m.repo}`;
 // ---------- README.md, generated so its text always matches the art ----------
 const img = (name, alt, width) => `<img src="assets/comic-issue/${name}" alt="${esc(alt)}" width="${width}">`;
 const chapterAlt = (m) => `Chapter ${m.banner}. ${m.title}. ${m.blurb} ${m.result ?? m.highlight}. Stack: ${m.stack.join(", ")}.`;
-const cardLink = (m, i) => `<a href="${repoUrl(m)}">${img(`chapter-${i + 1}.svg`, chapterAlt(m), 392)}</a>`;
+const cardLink = (m, i) => `<a href="${repoUrl(m)}">${img(chapterFilename(m, i), chapterAlt(m), 392)}</a>`;
 const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bIi+\b|\bIv\b/gi, (r) => r.toUpperCase()).replace(/'S\b/g, "'s");
 
 function readme() {
@@ -69,7 +69,7 @@ if (process.argv.includes("--only=hero")) {
   process.exit(0);
 }
 await write("chapters-title.svg", chaptersTitle());
-for (const [i, m] of missions.entries()) await write(`chapter-${i + 1}.svg`, chapterCard(m));
+for (const [i, m] of missions.entries()) await write(chapterFilename(m, i), chapterCard(m));
 await write("chain.svg", chain(cfg));
 await write("footer.svg", footer(cfg));
 

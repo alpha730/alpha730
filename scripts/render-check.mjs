@@ -4,6 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { chapterFilename } from "./lib/chapters.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "assets", "comic-issue");
@@ -21,6 +22,7 @@ const dims = (s) => {
 };
 
 const cfg = JSON.parse(await readFile(path.join(root, "profile.config.json"), "utf8"));
+const chapters = cfg.missions.map(chapterFilename);
 const files = (await readdir(assets)).filter((f) => f.endsWith(".svg") && (!heroOnly || f === "hero.svg"));
 const src = {};
 for (const f of files) src[f] = await readFile(path.join(assets, f), "utf8");
@@ -84,8 +86,8 @@ function composite(mode, W, pad, mobile) {
   linkLine("Portfolio · GitHub");
   y += 14;
   row("chapters-title.svg");
-  pair("chapter-1.svg", "chapter-2.svg");
-  pair("chapter-3.svg", "chapter-4.svg");
+  pair(chapters[0], chapters[1]);
+  pair(chapters[2], chapters[3]);
   row("chain.svg");
   row("watch.svg");
   pair("languages.svg", "activity.svg");

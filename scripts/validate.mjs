@@ -2,6 +2,7 @@
 import { readFile, readdir, stat, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { chapterFilename } from "./lib/chapters.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -35,9 +36,10 @@ for (const t of imgs) {
 
 // ---- assets ----
 // All eleven chronicle panels are self-contained SVG images.
-const EXPECTED = ["hero.svg", "chapters-title.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg", "chapter-4.svg",
+const chapters = cfgJson.missions.map(chapterFilename);
+const EXPECTED = ["hero.svg", "chapters-title.svg", ...chapters,
   "chain.svg", "watch.svg", "languages.svg", "activity.svg", "footer.svg"];
-const ILLUSTRATED = new Set(["hero.svg", "chapter-1.svg", "chapter-2.svg", "chapter-3.svg", "chapter-4.svg"]);
+const ILLUSTRATED = new Set(["hero.svg", ...chapters]);
 const ILLUSTRATED_CAP = 280 * 1024, CAP = 90 * 1024;
 const PHONE = 330; // GitHub's README width on a ~360px phone
 const assetPrefix = "assets/comic-issue";

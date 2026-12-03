@@ -74,21 +74,16 @@ export const chapterScenes = {
     <path class="ink" pathLength="1" stroke-dasharray="1" d="M100 144l17-2q20-4 28-3l14-3" opacity="0" style="--write:.2s"/>
   </g>`),
 
-  "dragon.jpg": figure("The hunt takes flight", `
+  "dragon.jpg": figure("The eye comes into focus", `
     @keyframes lock-on {
-      0%, 100% { opacity: .15; transform: scale(1.18) }
-      22%, 64% { opacity: .84; transform: scale(1) }
-      48% { opacity: .4 }
+      0%, 12%, 100% { opacity: .12; transform: scale(1.14) }
+      35%, 58% { opacity: .72; transform: scale(1) }
+      78% { opacity: .12; transform: scale(1) }
     }
-    .lock { transform-origin: 224px 75px; animation: lock-on 5.9s ease-in-out infinite }
-    @keyframes ember { 0% { opacity: 0; transform: translate(-8px, 17px) } 27% { opacity: .85 } 90%, 100% { opacity: 0; transform: translate(35px, -34px) } }
-    .ember { animation: ember 4.3s ease-out var(--delay) infinite }
-  `, `<g transform="translate(38 25)"><g class="lock" opacity=".32" fill="none" stroke="#f4bc82" stroke-width="1.4">
-    <path d="M200 51h-11v12m60-12h11v12m0 24v12h-11m-49 0h-11V87"/>
-    <circle cx="224" cy="75" r="17" stroke-dasharray="2 5" stroke-opacity=".63"/>
-  </g></g>
-  ${[[260, 111], [278, 83], [304, 123], [284, 144], [329, 65], [241, 133], [313, 94]].map(([x, y], i) =>
-    `<circle class="ember" cx="${x}" cy="${y}" r="${i % 2 ? 1.3 : 1.8}" fill="#ffc37f" opacity="0" style="--delay:-${i * 0.59}s"/>`).join("")}`),
+    .lock { transform-origin: 0 0; animation: lock-on 7.4s ease-in-out -1.2s infinite }
+  `, `<g transform="translate(205 88)"><g class="lock" opacity="0" fill="none" stroke="#ebbd77" stroke-width="1.5" stroke-linecap="round">
+    <path d="M-30-36h-10v10m70-10h10v10m0 52v10H30m-60 0h-10V26"/>
+  </g></g>`),
 };
 
 export function chapterEffects(scene) {

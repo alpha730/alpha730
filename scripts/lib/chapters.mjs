@@ -7,6 +7,8 @@ const centered = { anchor: "middle" };
 const masthead = "THE NORTHERN CHRONICLE";
 const heroArt = "An inked weirwood with red leaves rises above a snowy northern keep.";
 
+export const chapterFilename = (mission, index) => mission.panel ?? `chapter-${index + 1}.svg`;
+
 export function hero(person) {
   const w = 800, h = 456;
   const [first, ...last] = person.name.toUpperCase().split(" ");
