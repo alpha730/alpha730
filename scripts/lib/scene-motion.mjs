@@ -32,6 +32,15 @@ export function coverEffects() {
 const figure = (name, css, marks) => ({ name, css, marks });
 
 export const chapterScenes = {
+  "sandbox.jpg": figure("Who gave the order?", `
+    @keyframes inspect-seal {
+      0%, 18%, 85%, 100% { opacity: 0; stroke-dashoffset: 1 }
+      44%, 66% { opacity: .9; stroke-dashoffset: 0 }
+      76% { opacity: 0; stroke-dashoffset: 0 }
+    }
+    .seal { animation: inspect-seal 6s ease-in-out -1s infinite }
+  `, `<circle class="seal" cx="132" cy="108" r="16" fill="none" stroke="#992b20"
+    stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" opacity="0"/>`),
   "wall.jpg": figure("A signal along the Wall", `
     @keyframes beacon { 0%, 100% { opacity: .2 } 20%, 45% { opacity: 1 } 34%, 65% { opacity: .48 } }
     .beacon { animation: beacon 3.4s ease-in-out var(--signal) infinite }

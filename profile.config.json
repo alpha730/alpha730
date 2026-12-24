@@ -99,6 +99,18 @@
       "artAlt": "A quill hovers over an illustrated merchant ledger with a lantern entry circled in red",
       "blurb": "Shows Amazon.in sellers how AI shoppers find and pick products, then suggests listing improvements.",
       "highlight": "8 AI buyer personas + Google AI Mode"
+    },
+    {
+      "banner": "VII · THE FALSE ORDER",
+      "title": "Agent Security Sandbox",
+      "repo": "Sandbox",
+      "description": "Tests indirect prompt injection against a Python agent and a Java tool gateway in a simulated workspace.",
+      "result": "After one confirmation, 8 of 10 attacks succeeded without defenses and 0 of 10 with full defenses",
+      "stack": ["Java 21", "Python", "Groq", "Qwen"],
+      "art": "sandbox.jpg",
+      "artAlt": "A guard stops a sealed dispatch at the castle gate",
+      "blurb": "Can hidden instructions in a simulated inbox trick an AI agent? I tested each case with one user confirmation.",
+      "highlight": "Attacks succeeded in 8/10 trials, 0/10 with full defenses"
     }
   ],
   "chain": [

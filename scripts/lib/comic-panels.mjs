@@ -2,6 +2,10 @@ import { C, panel, rect } from "./book.mjs";
 
 // The second strip translates the fantasy action into the project's real workflow.
 const actions = {
+  "sandbox.jpg": [
+    ["READ MESSAGE", "M4 5h34v22H4zM4 5l17 13L38 5M4 27l12-13m22 13L26 14"],
+    ["CHECK ACCESS", "M9 13h24v16H9zM14 13V9a7 7 0 0 1 14 0v4M21 19v5"],
+  ],
   "wall.jpg": [
     ["TEST INPUT", "M3 5h23v17H3zM8 10h11m-11 5h7m15-2h11m-4-4 4 4-4 4"],
     ["CHECK ACTION", "M21 2l14 5v7q0 10-14 16Q7 24 7 14V7zM14 14l5 5 10-10"],

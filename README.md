@@ -13,6 +13,8 @@
 
 <a href="https://github.com/ekjot9105-commits/DRISHTI"><img src="assets/comic-issue/chapter-5.svg" alt="Chapter V · THE WATCHTOWER. DRISHTI. Monitors CCTV feeds for fires, crashes, and other incidents, then raises alerts as they happen. Runs on CPU with existing cameras. Stack: Python, FastAPI, OpenCV, YOLOv8, React." width="392"></a> <a href="https://github.com/alpha730/Cherry"><img src="assets/comic-issue/chapter-6.svg" alt="Chapter VI · THE LEDGER. Cherry. Shows Amazon.in sellers how AI shoppers find and pick products, then suggests listing improvements. 8 AI buyer personas + Google AI Mode. Stack: Next.js, FastAPI, LangGraph, Supabase." width="392"></a>
 
+<a href="https://github.com/alpha730/Sandbox"><img src="assets/comic-issue/chapter-7.svg" alt="Chapter VII · THE FALSE ORDER. Agent Security Sandbox. Can hidden instructions in a simulated inbox trick an AI agent? I tested each case with one user confirmation. After one confirmation, 8 of 10 attacks succeeded without defenses and 0 of 10 with full defenses. Stack: Java 21, Python, Groq, Qwen." width="392"></a>
+
 <img src="assets/comic-issue/chain.svg" alt="The Maester's Chain, one link for each discipline. Languages: Python, Java. Ml / Dl: PyTorch, scikit-learn. Llms &amp; Agents: LangGraph, LangChain, CrewAI, RAG, vector DBs. Geospatial: Rasterio/GDAL, GeoPandas, Sentinel-1/2, STAC. Web: React, Node.js, Next.js, TypeScript. Tools: Git, Supabase, Vercel, Render, n8n." width="800">
 
 <img src="assets/comic-issue/watch.svg" alt="The Long Watch: contributions over the last 12 months. Each lit torch on the wall marks a week with public contributions." width="800">
@@ -22,7 +24,7 @@
 
 <a href="https://github.com/alpha730"><img src="assets/comic-issue/footer.svg" alt="Send a Raven. A raven lifts over a winter fortress at first light. Find Aryan Kumar (@alpha730) on GitHub." width="800"></a>
 
-<p><a href="https://github.com/alpha730/Prompt-injection-Tester-">I · The Wall</a> · <a href="https://github.com/alpha730/sih-project">II · The Raven's Eye</a> · <a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent">III · The Sealed Scroll</a> · <a href="https://github.com/alpha730/DUO-Game">IV · Dragonfire</a> · <a href="https://github.com/ekjot9105-commits/DRISHTI">V · The Watchtower</a> · <a href="https://github.com/alpha730/Cherry">VI · The Ledger</a></p>
+<p><a href="https://github.com/alpha730/Prompt-injection-Tester-">I · The Wall</a> · <a href="https://github.com/alpha730/sih-project">II · The Raven's Eye</a> · <a href="https://github.com/alpha730/ASHA-Voice-Logging-Agent">III · The Sealed Scroll</a> · <a href="https://github.com/alpha730/DUO-Game">IV · Dragonfire</a> · <a href="https://github.com/ekjot9105-commits/DRISHTI">V · The Watchtower</a> · <a href="https://github.com/alpha730/Cherry">VI · The Ledger</a> · <a href="https://github.com/alpha730/Sandbox">VII · The False Order</a></p>
 
 </div>
 
